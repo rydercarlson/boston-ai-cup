@@ -74,12 +74,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .builders { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .builder { border-left: 2px solid var(--accent); padding-left: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
 .builder b { font-family: var(--display); font-size: 16px; font-weight: 700; }
-.builder .more { color: var(--muted); font-size: 15px; }
-.awards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.awards div { border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
-.awards b { font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--accent); }
-.awards span { font-size: 15.5px; }
-@media (max-width: 620px) { .awards { grid-template-columns: 1fr; } }
+.prizes { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); font-size: 16.5px; }
+.prizes th, .prizes td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.prizes thead th { font-family: var(--display); font-size: 12px; font-weight: 500; color: var(--muted); padding: 8px 12px 8px 0; }
+.prizes tbody th { font-family: var(--display); font-size: 15px; font-weight: 700; color: var(--accent); white-space: nowrap; padding-top: 12px; }
+.prizes .amt { text-align: right; padding-right: 0; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.prizes tbody .amt { font-size: 15px; font-weight: 500; padding-top: 12px; }
+@media (max-width: 620px) { .prizes tbody th { white-space: normal; } }
 .status { background: var(--bg); border-radius: 4px; padding: 16px 18px; font-size: 16.5px; }
 footer { font-family: var(--display); font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; }
 @media (max-width: 620px) {
@@ -99,45 +100,46 @@ footer { font-family: var(--display); font-size: 13px; color: var(--muted); bord
   <header>
     <div class="tag">Proposal</div>
     <h1>ISL <span>AI</span> Cup</h1>
-    <p class="sub">A spring-long AI build competition for high school students at Independent School League schools. We're looking for companies to help fund it, mentor teams and judge the finals.</p>
+    <p class="sub">A spring-long AI build competition for high school students at Independent School League schools and others around Greater Boston, funded, mentored, and judged by leading companies.</p>
+    <p>Teams of one to four pick a problem they care about and build something that solves it: a tool for a local nonprofit, a research model, an app, a game, or the start of a company. No coding experience is needed, and teams use any AI tools they like. What matters is that it works by the end.</p>
+    <ul>
+      <li>Projects must be started or substantially extended during the Cup, so nobody wins with something they finished last year.</li>
+      <li>Every student needs a signed parent consent form.</li>
+    </ul>
     <dl class="facts">
-      <div><dt>Teams</dt><dd>2 students each</dd></div>
+      <div><dt>Teams</dt><dd>1 to 4 students</dd></div>
       <div><dt>Runs</dt><dd>January to May 2027</dd></div>
-      <div><dt>Open to</dt><dd>Any ISL student</dd></div>
+      <div><dt>Open to</dt><dd>ISL and Greater Boston students</dd></div>
       <div><dt>Finals</dt><dd>Late May, live</dd></div>
     </dl>
   </header>
 
   <section>
-    <h2>The idea</h2>
-    <p>Teams of two pick a problem they care about and build something that solves it. It could be a tool for a local nonprofit, a research model, an app, a game, or the start of a company. No coding experience is needed, and teams can use any AI tools they like. What matters is that it works by the end. Ideas and slide decks don't count.</p>
-  </section>
-
-  <section>
     <h2>How it runs</h2>
     <dl class="timeline">
-      <dt>January</dt><dd>Kickoff. Teams sign up with a one-paragraph idea.</dd>
-      <dt>Feb to April</dt><dd>Teams build on their own schedule. Once a month there's an optional session, in person at a sponsor's office or online, and each one is recorded. Teams can ask for a mentor.</dd>
+      <dt>January</dt><dd>Teams sign up with a one-paragraph idea. Kickoff brings everyone together in person at the coalition's space, with an online option, to walk through the written rules and answer questions. Short talks from guests such as Giuseppe and MIT or Harvard students building interesting projects set the tone.</dd>
+      <dt>Feb to April</dt><dd>Teams build on their own schedule. Three optional sessions run during the build period, one each month, in person at a sponsor's office or online. Every session is recorded.</dd>
       <dt>March</dt><dd>One check-in: a short progress update and a screenshot. Teams that skip it are out.</dd>
       <dt>Early May</dt><dd>Submissions close. Each team sends in a working project, a 2–3 minute demo video, and a short write-up on how they used AI.</dd>
-      <dt>Late May</dt><dd>Finals. The top 8 to 10 teams present live to judges from sponsor companies.</dd>
+      <dt>Late May</dt><dd>Finals. The top 10 teams present live to a panel of sponsor representatives and venture investors, all using the same score sheet.</dd>
     </dl>
-    <ul>
-      <li>Projects must be started or substantially extended during the Cup, so nobody wins with something they finished last year.</li>
-      <li>Every team has a faculty advisor at its own school, and every student needs a signed parent consent form.</li>
-    </ul>
   </section>
 
   <section>
     <h2>Awards</h2>
-    <p>Judges score each finalist on three questions. Does it work? Does it matter to someone? How far did the team get past what they could do before? Prizes go out in four categories.</p>
-    <div class="awards">
-      <div><b>Grand Prize</b><span>The strongest project overall.</span></div>
-      <div><b>Most Impact</b><span>The project that does the most good for real people, a school, a nonprofit or a community.</span></div>
-      <div><b>Most Technical</b><span>The hardest engineering problem, solved well.</span></div>
-      <div><b>Best First Build</b><span>For a team building something like this for the first time.</span></div>
-    </div>
-    <p>Sponsors can put their name on a category or create their own.</p>
+    <p>A panel of sponsor representatives and venture capitalists scores each presentation on a framework set before finals. Prizes go to the team; they decide how to divide them.</p>
+    <table class="prizes">
+      <thead>
+        <tr><th scope="col">Prize</th><th scope="col">How it's decided</th><th scope="col" class="amt">Amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1st</th><td>Highest total score</td><td class="amt">$5,000</td></tr>
+        <tr><th scope="row">2nd</th><td>Second highest total score</td><td class="amt">$2,000</td></tr>
+        <tr><th scope="row">3rd</th><td>Third highest total score</td><td class="amt">$1,000</td></tr>
+        <tr><th scope="row">Most Technical</th><td>Top engineering score outside the top 3</td><td class="amt">$1,000</td></tr>
+        <tr><th scope="row">Most Impactful</th><td>Top impact score outside the top 3</td><td class="amt">$1,000</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section>
@@ -147,7 +149,6 @@ footer { font-family: var(--display); font-size: 13px; color: var(--muted); bord
       <div class="builder">
         <b>George</b>
         <span>A privacy-first AI system for Nobles, designed around FERPA, the federal law that protects student records. It runs on a local model on school hardware, so no data goes to an outside AI company. Every document carries an access tier, from public to admin-only, and permissions are enforced before retrieval. The model is never handed a file the user isn't cleared to see, so no prompt can get it to reveal one.</span>
-        <span class="more">Ryder also builds iOS apps and runs quantum cryptography simulations.</span>
       </div>
       <div class="builder">
         <b><a href="https://capeandislandsconservation.org/">Cape and Islands Conservation</a></b>
@@ -165,7 +166,7 @@ footer { font-family: var(--display); font-size: 13px; color: var(--muted); bord
     <h2>What would help</h2>
     <p>Each of these helps on its own. No single company needs to cover everything.</p>
     <ul>
-      <li>Prize money: about $10,000 in total, pooled across all sponsors.</li>
+      <li>Prize money, pooled across all sponsors.</li>
       <li>Credits or free access to your tools for the teams.</li>
       <li>Hosts or speakers for the monthly sessions.</li>
       <li>Mentors who can give a team an hour or two.</li>
@@ -176,7 +177,7 @@ footer { font-family: var(--display); font-size: 13px; color: var(--muted); bord
 
   <section>
     <h2>Where it stands</h2>
-    <p class="status">It's early. No sponsors or schools have committed yet. We're starting with companies because a funded program is much easier to bring to ISL schools. The plan is to run year one in the ISL in spring 2027, then open it to more Massachusetts schools, including public schools, in 2027–28.</p>
+    <p class="status">It's early. No sponsors or schools have committed yet. We're starting with companies because a funded program is much easier to bring to ISL schools. The plan is to run year one in spring 2027, aimed at the ISL and open to other Greater Boston students, then open it to more Massachusetts schools, including public schools, in 2027–28.</p>
   </section>
 
   <footer>Ryder Carlson · Nobles '28 · November 2026</footer>
